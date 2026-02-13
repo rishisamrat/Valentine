@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Astha ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Comic Sans MS', cursive;
+  text-align: center;
+  background: linear-gradient(to right, #ff9a9e, #fad0c4);
+  overflow: hidden;
+  color: white;
+}
+
+.container {
+  margin-top: 18%;
+}
+
+h1 {
+  font-size: 40px;
+}
+
+button {
+  padding: 12px 30px;
+  font-size: 18px;
+  border: none;
+  border-radius: 25px;
+  background-color: white;
+  color: #ff4d6d;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #ffe6ec;
+}
+
+#message {
+  display: none;
+  margin-top: 20px;
+  font-size: 24px;
+  animation: fadeIn 2s;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+/* Floating Hearts */
+.heart {
+  position: absolute;
+  bottom: -10px;
+  font-size: 24px;
+  animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+  0% {transform: translateY(0); opacity: 1;}
+  100% {transform: translateY(-800px); opacity: 0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Hey Astha 💕</h1>
+  <button onclick="showMessage()">Click Me</button>
+  <div id="message">
+    Happy Valentine’s Day Astha ❤️<br><br>
+    You make my world brighter every single day ✨<br><br>
+    I Love You Sooo Much 💖<br><br>
+    Will you be mine forever? 🥺💘
+  </div>
+</div>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function showMessage() {
+  document.getElementById("message").style.display = "block";
+  document.getElementById("bgMusic").play();
+}
+
+/* Create Floating Hearts */
+setInterval(function() {
+  var heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (3 + Math.random() * 2) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(function() {
+    heart.remove();
+  }, 5000);
+}, 500);
+</script>
+
+</body>
+</html>
